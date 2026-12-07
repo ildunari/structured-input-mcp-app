@@ -31,6 +31,12 @@ The primary integration mode is **stdio**. Test with JSON-RPC over stdin:
 printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}\n{"jsonrpc":"2.0","method":"notifications/initialized"}\n{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}\n' | node dist/main.js --stdio 2>/dev/null
 ```
 
+### Housekeeping
+
+- `vite.config.ts` sets `emptyOutDir: false`, so `dist/` keeps stale files; delete `dist/` before `npm run build` when you rename or remove an entry point.
+- Delete `.wrangler/` state, `*.tsbuildinfo`, and any screenshots, logs, or JSON-RPC transcripts you created at the repo root once they are no longer needed.
+- When commands, ports, field types, or the Worker setup (`wrangler.jsonc`) change, update this file and `CLAUDE.md` in the same change, and remove notes they supersede (including the Gotchas below).
+
 ### Gotchas
 
 - The HTTP mode (`npm run start:http`) has a header conflict where `res.writeHead()` is called before `StreamableHTTPServerTransport.handleRequest()`. This causes `ERR_HTTP_HEADERS_SENT` errors on requests. The stdio mode works correctly and is the primary integration path.
