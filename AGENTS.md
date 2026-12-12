@@ -15,6 +15,7 @@ Standard commands are documented in `CLAUDE.md`. Quick reference:
 - `npm run dev` — watch mode (concurrent vite + tsc watchers)
 - `npm start` — run server in stdio mode (primary MCP integration mode)
 - `npm run start:http` — run server on port 3100
+- `npm run dev:harness` — local fake host at `http://127.0.0.1:5173/harness.html` (every field type, dark mode, custom JSON, the image-result card)
 
 ### Lint / Type Checking
 
@@ -40,5 +41,5 @@ printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion
 ### Gotchas
 
 - The HTTP mode (`npm run start:http`) has a header conflict where `res.writeHead()` is called before `StreamableHTTPServerTransport.handleRequest()`. This causes `ERR_HTTP_HEADERS_SENT` errors on requests. The stdio mode works correctly and is the primary integration path.
-- No automated test suite exists — validation is done via TypeScript type checking and manual stdio interaction.
+- The only automated test is `node --test tests/widget-metadata.test.mjs` (run `npm run build` first); otherwise validate with type checking, the harness and stdio interaction.
 - The `dist/` directory must exist before running `npm start` or `npm run start:http`. Always run `npm run build` first.
