@@ -238,10 +238,6 @@ function initDrag(ul: HTMLElement) {
       const desiredCenterY = lastY - grabOffsetY + rect.height / 2;
       if (reorderRankedAtPointer(ul, item, desiredCenterY)) {
         moved = true;
-        // Reparenting the row releases pointer capture on its handle; take it back.
-        if (activePointerId !== null && !handle.hasPointerCapture(activePointerId)) {
-          try { handle.setPointerCapture(activePointerId); } catch { /* pointer already gone */ }
-        }
       }
       positionDraggedRow();
     };
@@ -255,7 +251,26 @@ function initDrag(ul: HTMLElement) {
       item.style.transform = "";
       dragOffsetY = 0;
       renum(ul);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerEnd);
+      window.removeEventListener("pointercancel", onPointerEnd);
       if (moved) notifyRankedChange(ul);
+    };
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (activePointerId !== event.pointerId) return;
+      lastY = event.clientY;
+      if (Math.abs(lastY - startY) <= 3) return;
+      moved = true;
+      if (raf) return;
+
+      raf = requestAnimationFrame(updateDrag);
+      event.preventDefault();
+    };
+
+    const onPointerEnd = (event: PointerEvent) => {
+      if (activePointerId !== event.pointerId) return;
+      endDrag();
     };
 
     handle.addEventListener("pointerdown", (event) => {
@@ -268,35 +283,21 @@ function initDrag(ul: HTMLElement) {
       moved = false;
       item.classList.add("dragging");
       ul.classList.add("dragging");
-      handle.setPointerCapture(event.pointerId);
+      // Reordering reparents the row, which drops pointer capture on its handle,
+      // so follow the pointer on window for the rest of the drag.
+      window.addEventListener("pointermove", onPointerMove);
+      window.addEventListener("pointerup", onPointerEnd);
+      window.addEventListener("pointercancel", onPointerEnd);
       event.preventDefault();
-    });
-
-    handle.addEventListener("pointermove", (event) => {
-      if (activePointerId !== event.pointerId) return;
-      lastY = event.clientY;
-      if (Math.abs(lastY - startY) <= 3) return;
-      moved = true;
-      if (raf) return;
-
-      raf = requestAnimationFrame(updateDrag);
-      event.preventDefault();
-    });
-
-    handle.addEventListener("pointerup", (event) => {
-      if (activePointerId !== event.pointerId) return;
-      endDrag();
-    });
-
-    handle.addEventListener("pointercancel", (event) => {
-      if (activePointerId !== event.pointerId) return;
-      endDrag();
     });
 
     handle.addEventListener("keydown", (event) => {
       if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
       event.preventDefault();
-      moveRankedItem(item, event.key === "ArrowUp" ? -1 : 1);
+      if (moveRankedItem(item, event.key === "ArrowUp" ? -1 : 1)) {
+        // The DOM move blurs the handle; keep focus so repeated arrows keep working.
+        handle.focus();
+      }
     });
   });
 }
