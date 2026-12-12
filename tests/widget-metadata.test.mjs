@@ -16,7 +16,7 @@ test("form and image results keep the widget discoverable without descriptor met
   await server.connect(serverTransport);
   await client.connect(clientTransport);
   try {
-    const uri = "ui://structured-input/app";
+    const uri = "ui://structured-input/app-v2";
     const catalog = await client.listTools();
     const form = { title: "Fixture", fields: [{ id: "choice", type: "text", label: "Choice" }] };
     for (const [name, args] of [

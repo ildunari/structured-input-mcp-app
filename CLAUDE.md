@@ -15,6 +15,7 @@ npm install
 npm run build       # Build both UI and server
 npm start           # Run in stdio mode (Claude Desktop / VS Code)
 npm run start:http  # Run as HTTP server (port 3100)
+npm run dev:harness # Local fake host: http://127.0.0.1:5173/harness.html
 npm run dev         # Watch mode for both UI and server
 ```
 

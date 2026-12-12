@@ -6,7 +6,7 @@ import {
   RESOURCE_MIME_TYPE,
 } from "@modelcontextprotocol/ext-apps/server";
 
-const APP_RESOURCE_URI = "ui://structured-input/app";
+const APP_RESOURCE_URI = "ui://structured-input/app-v2";
 // Some hosted catalogs omit the tool's widget metadata. Keep the same URI on
 // the result so those clients can still resolve the registered resource.
 const APP_WIDGET_META = {
@@ -51,6 +51,12 @@ export function createServer(appHtml: string, options: CreateServerOptions = {})
           uri: APP_RESOURCE_URI,
           mimeType: RESOURCE_MIME_TYPE,
           text: appHtml,
+          _meta: {
+            ui: {
+              prefersBorder: false,
+              csp: { connectDomains: [], resourceDomains: ["https://assets.claude.ai"] },
+            },
+          },
         },
       ],
     })
