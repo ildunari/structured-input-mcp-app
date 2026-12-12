@@ -188,6 +188,9 @@ async function serveImage(url: URL, env: Env): Promise<Response> {
     headers: {
       "content-type": object.metadata?.contentType ?? "image/png",
       "cache-control": "public, max-age=31536000, immutable",
+      ...(url.searchParams.get("download") === "1"
+        ? { "content-disposition": `attachment; filename="${id}"` }
+        : {}),
     },
   });
 }

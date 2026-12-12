@@ -95,8 +95,6 @@
   --thumb-bg: var(--bg);
   --scrollbar-thumb: var(--line2);
 
-  --font-sans: var(--sans);
-  --font-mono: var(--mono);
 
   /* Dynamic spacing — scales with container */
   --sp-unit: clamp(10px, 2.2cqi, 16px);
@@ -140,7 +138,7 @@ html {
 
 body {
   min-height: 0;
-  font-family: var(--font-sans);
+  font-family: var(--sans);
   font-size: var(--fs-base);
   line-height: 1.55;
   color: var(--warm-charcoal);
@@ -185,7 +183,7 @@ body {
 }
 
 .form-title {
-  font-family: var(--font-sans);
+  font-family: var(--sans);
   font-size: var(--fs-xl);
   font-weight: 700;
   color: var(--warm-near-black);
@@ -354,7 +352,7 @@ textarea.text-input { resize: vertical; min-height: 80px; }
   border-radius: var(--radius-sm);
   background: var(--surface-input);
   color: var(--warm-near-black);
-  font-family: var(--font-mono);
+  font-family: var(--mono);
   font-size: var(--fs-sm);
   text-align: center;
   outline: none;
@@ -374,7 +372,7 @@ textarea.text-input { resize: vertical; min-height: 80px; }
 /* Range labels */
 .range-labels {
   display: flex; justify-content: space-between; margin-top: var(--sp-xs);
-  font-size: var(--fs-xs); font-family: var(--font-mono); color: var(--warm-mid);
+  font-size: var(--fs-xs); font-family: var(--mono); color: var(--warm-mid);
 }
 
 /* ===== CHIPS ===== */
@@ -452,7 +450,7 @@ textarea.text-input { resize: vertical; min-height: 80px; }
 .cl-box svg { width: 12px; height: 12px; opacity: 0; transition: opacity 0.15s; }
 .cl-item.on .cl-box svg { opacity: 1; }
 .cl-label { font-size: var(--fs-base); flex: 1; }
-.cl-meta { font-size: var(--fs-xs); font-family: var(--font-mono); color: var(--warm-stone);
+.cl-meta { font-size: var(--fs-xs); font-family: var(--mono); color: var(--warm-stone);
   padding: 2px 6px; background: var(--panel2); border-radius: var(--radius-sm); }
 
 /* Content plate — frosted card */
@@ -590,7 +588,7 @@ textarea.text-input { resize: vertical; min-height: 80px; }
 .star:hover { transform: scale(1.15); }
 .star.on { color: var(--accent); }
 .star.hover { color: var(--accent-hover); }
-.rating-lbl { margin-left: var(--sp-sm); font-size: var(--fs-sm); color: var(--warm-mid); font-family: var(--font-mono); }
+.rating-lbl { margin-left: var(--sp-sm); font-size: var(--fs-sm); color: var(--warm-mid); font-family: var(--mono); }
 
 /* ===== COLOR PICKER ===== */
 .color-group { margin-bottom: var(--sp-md); }
@@ -613,7 +611,7 @@ textarea.text-input { resize: vertical; min-height: 80px; }
 .hex-in {
   width: 100px; padding: var(--sp-sm) var(--sp-md);
   border: 1px solid var(--control-border); border-radius: var(--radius-sm);
-  font-family: var(--font-mono); font-size: var(--fs-sm);
+  font-family: var(--mono); font-size: var(--fs-sm);
   color: var(--warm-near-black); background: var(--surface-input);
   outline: none; margin-top: var(--sp-sm);
   min-height: 32px;
@@ -662,7 +660,7 @@ textarea.text-input { resize: vertical; min-height: 80px; }
 }
 
 .confirm-title {
-  font-family: var(--font-sans); font-size: var(--fs-md);
+  font-family: var(--sans); font-size: var(--fs-md);
   font-weight: 700; color: var(--warm-near-black); margin-bottom: var(--sp-sm);
 }
 
@@ -817,7 +815,7 @@ textarea.text-input { resize: vertical; min-height: 80px; }
   margin: auto;
   background: transparent;
   color: inherit;
-  font-family: var(--font-sans);
+  font-family: var(--sans);
   width: min(82vw, 360px);
   max-width: calc(100vw - 32px);
   max-height: calc(100vh - 32px);
@@ -853,7 +851,7 @@ textarea.text-input { resize: vertical; min-height: 80px; }
   box-shadow: 0 14px 42px rgba(26,25,24,0.18), inset 0 0.5px 0 rgba(255,255,255,0.38);
 }
 .prompt-dialog-title {
-  font-family: var(--font-sans);
+  font-family: var(--sans);
   font-size: var(--fs-md);
   font-weight: 700;
   line-height: 1.2;
@@ -863,7 +861,7 @@ textarea.text-input { resize: vertical; min-height: 80px; }
 }
 .prompt-dialog-text {
   color: var(--warm-charcoal);
-  font-family: var(--font-sans);
+  font-family: var(--sans);
   font-size: var(--fs-sm);
   line-height: 1.45;
   white-space: pre-wrap;

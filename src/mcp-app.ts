@@ -238,6 +238,10 @@ function initDrag(ul: HTMLElement) {
       const desiredCenterY = lastY - grabOffsetY + rect.height / 2;
       if (reorderRankedAtPointer(ul, item, desiredCenterY)) {
         moved = true;
+        // Reparenting the row releases pointer capture on its handle; take it back.
+        if (activePointerId !== null && !handle.hasPointerCapture(activePointerId)) {
+          try { handle.setPointerCapture(activePointerId); } catch { /* pointer already gone */ }
+        }
       }
       positionDraggedRow();
     };
@@ -645,7 +649,9 @@ function renderImageResult(result: any) {
   }
 
   const actions = el("div", { className: "image-actions" });
-  const download = el("a", { className: "btn btn-primary", href: result.url, download: result.id || "generated-image", textContent: "Save" });
+  const downloadUrl = new URL(result.url, location.href);
+  downloadUrl.searchParams.set("download", "1");
+  const download = el("a", { className: "btn btn-primary", href: downloadUrl.href, download: result.id || "generated-image", textContent: "Save" });
   const open = el("a", { className: "btn btn-ghost", href: result.url, target: "_blank", rel: "noreferrer", textContent: "Open" });
   const copy = el("button", { className: "btn btn-ghost", textContent: "Copy" });
   copy.addEventListener("click", async () => {
@@ -752,6 +758,13 @@ const DEMO_SCHEMA = {
 // If you register after connect(), you will miss the initial tool result.
 
 const app = new App({ name: "Structured Input", version: "0.1.0" }, {}, { autoResize: false });
+
+// Explicit resize calls cover rendering; this catches later growth such as a
+// user-resized textarea or text rewrapping after a host width change.
+const shellEl = document.getElementById("formApp");
+if (shellEl && typeof ResizeObserver === "function") {
+  new ResizeObserver(() => requestHostResize()).observe(shellEl);
+}
 
 // Receive the tool result with the form schema in structuredContent
 app.ontoolresult = (result) => {
